@@ -6,21 +6,21 @@
 
 | Prénom NOM | Identifiant Git | Groupe |
 |------------|-----------------|--------|
-|            |                 |        |
-|            |                 |        |
+|Anthony Zhang  |zhanganthony |        |
+|Zinedine Benaissa |zinedinebenaissa270-spec|        |
 
 ### Répartition du travail
 
 _Qui tient quels fichiers ? À revoir toutes les 3-4 séances, en échangeant les rôles._
 
-- **[Nom 1] →**
-- **[Nom 2] →**
+- **[ZHANG Anthony] →**
+- **[BENAISSA Zinedine] →**
 
 ## Le festival
 
-- **Thème :**
-- **En une phrase :**
-- **Blind test envisagé :** audio / vidéo — sur quoi ?
+- **Thème :*Football*
+- **En une phrase :*Le football il a changé*
+- **Blind test envisagé :*Vidéo blind test music championnat* audio / vidéo — sur quoi ?
 
 ## Lancer le projet
 
