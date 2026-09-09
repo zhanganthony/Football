@@ -6,8 +6,8 @@
 
 | Prénom NOM | Identifiant Git | Groupe |
 |------------|-----------------|--------|
-|Anthony Zhang  |zhanganthony |        |
-|Zinedine Benaissa |zinedinebenaissa270-spec|        |
+|Anthony Zhang  |zhanganthony |  Dev Web      |
+|Zinedine Benaissa |zinedinebenaissa270-spec|     Dev Web   |
 
 ### Répartition du travail
 
