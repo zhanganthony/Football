@@ -5,8 +5,8 @@
 // =============================================================
 
 // À partir de la séance 3 :
-// import { evenements } from "../data/evenements.js";
-
+ import { evenements } from "../data/evenements.js";
+console.log(evenements);
 console.log("Festi'JS — main.js chargé");
 
 // TODO séance 3 : instancier le modèle objet
