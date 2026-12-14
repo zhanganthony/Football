@@ -6,8 +6,18 @@
 
 // À partir de la séance 3 :
  import { evenements } from "../data/evenements.js";
-console.log(evenements);
-console.log("Festi'JS — main.js chargé");
+ import { Evenement } from "./Evenement.js";
 
 // TODO séance 3 : instancier le modèle objet
+
+const programme = evenements.map(
+    (d) => new Evenement(d.id, d.titre, d.type, d.jour, d.heureDebut, d.duree, d.scene, d.artiste, d.description)
+);
+
 // TODO séance 7 : générer la programmation dans le DOM
+function afficher(liste) {
+    const zone= document.querySelector("#programme");
+    zone.innerHTML = liste.map((ev) => ev.carte()).join(""); // pas de virgule entre les cartes//
+}
+
+afficher(programme);
