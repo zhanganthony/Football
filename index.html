@@ -31,12 +31,18 @@
 
        <label for="recherche">Rechercher un événement</label>
       <input type="search" id="recherche">
+       <label for="tri">Trier</label>
+      <select id="tri">
+        <option value="">Ordre du programme</option>
+        <option value="nom">Par nom</option>
+        <option value="duree">Par durée</option>
+      </select>
 
       <div class="filtres">
-        <button type="button" id="tout" aria-pressed="true">Tout voir</button>
-        <button type="button" id="vendredi" aria-pressed="false">Vendredi</button>
-        <button type="button" id="samedi" aria-pressed="false">Samedi</button>
-        <button type="button" id="dimanche" aria-pressed="false">Dimanche</button>
+        <button type="button" class="actif" data-jour="tout" aria-pressed="true">Tout voir</button>
+        <button type="button" data-jour="vendredi" aria-pressed="false">Vendredi</button>
+        <button type="button" data-jour="samedi" aria-pressed="false">Samedi</button>
+        <button type="button" data-jour="dimanche" aria-pressed="false">Dimanche</button>
       </div>
 
      <p id="compteur" aria-live="polite"></p>

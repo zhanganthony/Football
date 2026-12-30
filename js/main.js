@@ -1,52 +1,37 @@
 // =============================================================
-//  Festi'JS — point d'entrée de l'application
+//  New Era — point d'entrée de l'application
 //  Chargé en module ES : <script type="module" src="js/main.js">
-//  => on peut utiliser import / export, et le code est en mode strict.
 // =============================================================
 
-// À partir de la séance 3 :
- import { evenements } from "../data/evenements.js";
- import { Evenement } from "./Evenement.js";
+import { evenements } from "../data/evenements.js";
+import { Evenement } from "./Evenement.js";
 
-// TODO séance 3 : instancier le modèle objet
-
+// Séance 3 : transformer chaque donnée en objet Evenement
 const programme = evenements.map(
     (d) => new Evenement(d.id, d.titre, d.type, d.jour, d.heureDebut, d.duree, d.scene, d.artiste, d.description)
 );
 
+// Les choix du visiteur, gardés en mémoire
+let jourChoisi = "tout";
+let motCherche = "";
 
-// Séance 8 : filtrer les événements par jour
+// Afficher les cartes et le compteur
+function afficher(liste) {
+    const zone = document.querySelector("#programme");
+    zone.innerHTML = liste.map((ev) => ev.carte()).join(""); // pas de virgule entre les cartes
 
-const tout = document.querySelector("#tout");
-tout.addEventListener("click", () => {
-    afficher(programme);
-    activer(tout);
-});
-
-const vendredi = document.querySelector("#vendredi");
-vendredi.addEventListener("click", () => {
-    afficher(programme.filter((ev) => ev.jour === "vendredi"));
-    activer(vendredi);
-});
-
-const samedi = document.querySelector("#samedi");
-samedi.addEventListener("click", () => {
-    afficher(programme.filter((ev) => ev.jour === "samedi"));
-    activer(samedi);
-});
-
-const dimanche = document.querySelector("#dimanche");
-dimanche.addEventListener("click", () => {
-    afficher(programme.filter((ev) => ev.jour === "dimanche"));
-    activer(dimanche);
-});
-
-
-afficher(programme);
-activer(tout);
+    // Combien reste-t-il d'événements à afficher ?
+    const compteur = document.querySelector("#compteur");
+    if (liste.length === 0) {
+        compteur.textContent = "Aucun événement ne correspond à votre recherche.";
+    } else if (liste.length === 1) {
+        compteur.textContent = "1 événement trouvé.";
+    } else {
+        compteur.textContent = `${liste.length} événements trouvés.`;
+    }
+}
 
 // Montrer quel bouton est actif (séance 8)
-
 function activer(bouton) {
     document.querySelectorAll(".filtres button").forEach((b) => {
         b.classList.remove("actif");
@@ -56,32 +41,44 @@ function activer(bouton) {
     bouton.setAttribute("aria-pressed", "true");
 }
 
+// Appliquer le jour ET le mot cherché, puis afficher (séance 10)
+function mettreAJour() {
+    let liste = programme;
+    if (jourChoisi !== "tout") {
+        liste = liste.filter((ev) => ev.jour === jourChoisi);
+    }
+    liste = liste.filter((ev) => ev.titre.toLowerCase().includes(motCherche));
+    afficher(liste);
+}
 
-// Séance 10: Recherche d'événements par son titre
-
-const recherche = document.querySelector("#recherche");
-
-recherche.addEventListener("input", () => {
-    const mot = recherche.value.toLowerCase();
-    afficher(programme.filter((ev) => ev.titre.toLowerCase().includes(mot))); // Lower case= tout en minuscule pour éviter les erreurs de casse//
+// Les boutons de jour : un seul écouteur pour les quatre
+document.querySelectorAll(".filtres button").forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+        jourChoisi = bouton.dataset.jour;
+        activer(bouton);
+        mettreAJour();
+    });
 });
 
+// La recherche par titre
+const recherche = document.querySelector("#recherche");
+recherche.addEventListener("input", () => {
+    motCherche = recherche.value.toLowerCase(); // en minuscules pour ignorer les majuscules
+    mettreAJour();
+});
 
-
-
-function afficher(liste) {
-    const zone = document.querySelector("#programme");
-    zone.innerHTML = liste.map((ev) => ev.carte()).join(""); // pas de virgule entre les cartes//
-
-  //Combien reste -t-il d'événements à afficher ?//
-  const compteur = document.querySelector("#compteur");
-  if (liste.length === 0) {
-    compteur.textContent = "Aucun événement ne correspond à votre recherche.";
-  }
-    else if (liste.length === 1) {
-      compteur.textContent = "1 événement trouvé.";
+// Le tri
+const tri = document.querySelector("#tri");
+tri.addEventListener("change", () => {
+    if (tri.value === "nom") {
+        programme.sort((a, b) => a.titre.localeCompare(b.titre));
+    } else if (tri.value === "duree") {
+        programme.sort((a, b) => a.duree - b.duree);
+    } else {
+        programme.sort((a, b) => a.id - b.id);
     }
-    else {
-      compteur.textContent = `${liste.length} événements trouvés.`;
-    }
-}
+    mettreAJour();
+});
+
+// Au chargement : tout le programme
+mettreAJour(); // en cas où le tri par défaut n'est pas l'ordre d'origine
