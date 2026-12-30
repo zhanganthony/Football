@@ -21,3 +21,26 @@ function afficher(liste) {
 }
 
 afficher(programme);
+
+
+// Séance 8 : filtrer les événements par jour
+
+const tout = document.querySelector("#tout");
+tout.addEventListener("click", () => {
+    afficher(programme);
+});
+
+const vendredi = document.querySelector("#vendredi");
+vendredi.addEventListener("click", () => {
+    afficher(programme.filter((ev) => ev.jour === "vendredi"));
+});
+
+const samedi = document.querySelector("#samedi");
+samedi.addEventListener("click", () => {
+    afficher(programme.filter((ev) => ev.jour === "samedi"));
+});
+
+const dimanche = document.querySelector("#dimanche");
+dimanche.addEventListener("click", () => {
+    afficher(programme.filter((ev) => ev.jour === "dimanche"));
+});
