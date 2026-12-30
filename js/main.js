@@ -28,19 +28,36 @@ afficher(programme);
 const tout = document.querySelector("#tout");
 tout.addEventListener("click", () => {
     afficher(programme);
+    activer(tout);
 });
 
 const vendredi = document.querySelector("#vendredi");
 vendredi.addEventListener("click", () => {
     afficher(programme.filter((ev) => ev.jour === "vendredi"));
+    activer(vendredi);
 });
 
 const samedi = document.querySelector("#samedi");
 samedi.addEventListener("click", () => {
     afficher(programme.filter((ev) => ev.jour === "samedi"));
+    activer(samedi);
 });
 
 const dimanche = document.querySelector("#dimanche");
 dimanche.addEventListener("click", () => {
     afficher(programme.filter((ev) => ev.jour === "dimanche"));
+    activer(dimanche);
 });
+
+activer(tout);
+
+// Montrer quel bouton est actif (séance 8)
+
+function activer(bouton) {
+    document.querySelectorAll(".filtres button").forEach((b) => {
+        b.classList.remove("actif");
+        b.setAttribute("aria-pressed", "false");
+    });
+    bouton.classList.add("actif");
+    bouton.setAttribute("aria-pressed", "true");
+}

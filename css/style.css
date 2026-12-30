@@ -29,6 +29,11 @@ body {
 /* --- 4. Composants ------------------------------------------------------ */
 /* TODO séance 2 : en-tête, hero, cartes */
 
+.filtres button.actif {
+  background: var(--couleur-accent);
+  color: white;
+}
+
 
 /* --- 5. Points de rupture ----------------------------------------------- */
 /* @media (min-width: 48em) { ... }   tablette */
