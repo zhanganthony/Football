@@ -50,6 +50,20 @@
     
      <ul id="programme"></ul>
     </section>
+
+    <section id="jeu" aria-labelledby="titre-jeu">
+      <h2 id="titre-jeu">Qui parle ?</h2>
+      <p>Écoute la voix, puis choisis le bon joueur.</p>
+
+      <p><span id="manche"></span> · Score : <span id="score">0</span></p>
+
+      <audio id="lecteur" controls aria-label="Voix mystère"></audio>
+
+      <div id="choix" class="choix"></div>
+
+      <p id="message" aria-live="polite"></p>
+      <button type="button" id="suivant" hidden>Voix suivante</button>
+    </section>
   </main>
 
   <footer class="site-pied">

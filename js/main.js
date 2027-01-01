@@ -5,6 +5,7 @@
 
 import { evenements } from "../data/evenements.js";
 import { Evenement } from "./Evenement.js";
+import "./jeu.js"; // le mini-jeu « Qui parle ? »
 
 // Séance 3 : transformer chaque donnée en objet Evenement
 const programme = evenements.map(

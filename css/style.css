@@ -35,6 +35,53 @@ body {
 }
 
 
+/* Mini-jeu « Qui parle ? » */
+#jeu { padding: var(--espace); }
+#lecteur { width: 100%; max-width: 30rem; margin: var(--espace) 0; }
+
+.choix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  max-width: 45rem;
+}
+
+.choix button {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 3px solid #c9ced6;
+  background: white;
+  color: var(--couleur-texte);
+  font: inherit;
+  cursor: pointer;
+}
+
+.choix img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+}
+
+.choix span { width: 100%; padding: 0.5rem 0.25rem; }
+.choix button:disabled { cursor: default; }
+.choix .juste { border-color: #1b6e3c; }
+.choix .faux { border-color: #b3261e; }
+
+#message { min-height: 3rem; margin-top: var(--espace); font-weight: bold; }
+
+#suivant {
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 0;
+  background: var(--couleur-accent);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+
 /* --- 5. Points de rupture ----------------------------------------------- */
 /* @media (min-width: 48em) { ... }   tablette */
 /* @media (min-width: 75em) { ... }   grand écran */

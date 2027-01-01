@@ -105,14 +105,14 @@ export const evenements = [
 
   {
     id: 9,
-    titre: "Blind test des hymnes",
+    titre: "Blind test : qui parle ?",
     type: "atelier",
     jour: "dimanche",
     heureDebut: "15:00",
     duree: 50,
     scene: "Scène des légendes",
     artiste: "BENAISSA Zinedine & ZHANG Anthony",
-    description: "Reconnais l'hymne du championnat en quelques secondes.",
+    description: "Reconnais le joueur à sa voix en quelques secondes.",
   },
 
    {

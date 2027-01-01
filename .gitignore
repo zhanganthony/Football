@@ -17,3 +17,6 @@ package-lock.json
 
 # Médias lourds — gardez les extraits COURTS (5 à 8 s)
 # assets/video/*.mp4
+
+# Sons d origine (trop longs) : le site utilise assets/voix
+assets/son/
