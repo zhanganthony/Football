@@ -82,6 +82,25 @@ body {
 }
 
 
+.site-entete { position: relative; background: #05060c; }
+.site-entete img { width: 100%; }
+.site-entete nav { position: absolute; top: 0; left: 0; right: 0; }
+.site-entete ul { display: flex; flex-wrap: wrap; justify-content: center; }
+
+.site-entete a {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.site-entete a:hover,
+.site-entete a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
 /* --- 5. Points de rupture ----------------------------------------------- */
 /* @media (min-width: 48em) { ... }   tablette */
 /* @media (min-width: 75em) { ... }   grand écran */
